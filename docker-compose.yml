@@ -51,7 +51,7 @@ services:
       SIMULATOR_MACHINE_ID: "M1"
     depends_on:
       - api
-    command: ["dotnet", "MES.Simulator.MachineSimulator.dll", "api", "5555", "M1"]
+    command: ["api", "5555", "M1"]
 
 volumes:
   sqlserver-data:
