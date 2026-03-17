@@ -1,0 +1,57 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "MES_Simulator_2025!"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD", "/opt/mssql-tools18/bin/sqlcmd", "-S", "localhost", "-U", "sa", "-P", "MES_Simulator_2025!", "-C", "-Q", "SELECT 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    restart: on-failure
+    ports:
+      - "5001:8080"
+      - "5555:5555"
+    environment:
+      ConnectionStrings__DefaultConnection: "Server=sqlserver;Database=MES_Simulator;User Id=sa;Password=MES_Simulator_2025!;TrustServerCertificate=True;MultipleActiveResultSets=true"
+      Tcp__Port: "5555"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+
+  blazor:
+    build:
+      context: .
+      dockerfile: Dockerfile.blazor
+    ports:
+      - "5002:8080"
+    environment:
+      ApiBaseUrl: "http://localhost:5001"
+    depends_on:
+      - api
+
+  machine-simulator:
+    build:
+      context: .
+      dockerfile: Dockerfile.simulator
+    environment:
+      SIMULATOR_HOST: api
+      SIMULATOR_PORT: "5555"
+      SIMULATOR_MACHINE_ID: "M1"
+    depends_on:
+      - api
+    command: ["dotnet", "MES.Simulator.MachineSimulator.dll", "api", "5555", "M1"]
+
+volumes:
+  sqlserver-data:

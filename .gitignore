@@ -1,0 +1,16 @@
+# Build
+bin/
+obj/
+
+# IDE
+.vs/
+*.user
+*.suo
+
+# NuGet
+*.nupkg
+packages/
+
+# User secrets
+secrets.json
+appsettings.*.local.json

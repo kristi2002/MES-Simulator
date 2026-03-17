@@ -1,0 +1,23 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+
+COPY ["MES.Simulator.sln", "./"]
+COPY ["src/MES.Simulator.Domain/MES.Simulator.Domain.csproj", "src/MES.Simulator.Domain/"]
+COPY ["src/MES.Simulator.Application/MES.Simulator.Application.csproj", "src/MES.Simulator.Application/"]
+COPY ["src/MES.Simulator.Blazor/MES.Simulator.Blazor.csproj", "src/MES.Simulator.Blazor/"]
+
+RUN dotnet restore "src/MES.Simulator.Blazor/MES.Simulator.Blazor.csproj"
+
+COPY . .
+RUN dotnet publish "src/MES.Simulator.Blazor/MES.Simulator.Blazor.csproj" -c Release -o /app/publish --no-restore
+
+FROM mcr.microsoft.com/dotnet/aspnet:10.0
+WORKDIR /app
+
+EXPOSE 8080
+
+ENV ASPNETCORE_URLS=http://+:8080
+ENV ASPNETCORE_ENVIRONMENT=Development
+
+COPY --from=build /app/publish .
+ENTRYPOINT ["dotnet", "MES.Simulator.Blazor.dll"]

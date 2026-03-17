@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/simulators/">
+    <Project Path="simulators/MES.Simulator.MachineSimulator/MES.Simulator.MachineSimulator.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/MES.Simulator.Api/MES.Simulator.Api.csproj" />
+    <Project Path="src/MES.Simulator.Application/MES.Simulator.Application.csproj" />
+    <Project Path="src/MES.Simulator.Blazor/MES.Simulator.Blazor.csproj" />
+    <Project Path="src/MES.Simulator.Domain/MES.Simulator.Domain.csproj" />
+    <Project Path="src/MES.Simulator.Infrastructure/MES.Simulator.Infrastructure.csproj" />
+  </Folder>
+</Solution>

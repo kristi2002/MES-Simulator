@@ -1,0 +1,14 @@
+**/.git
+**/.vs
+**/bin
+**/obj
+**/node_modules
+**/*.user
+**/*.suo
+**/.dockerignore
+**/Dockerfile*
+**/docker-compose*
+**/README.md
+**/*.md
+**/tests/
+**/.cursor

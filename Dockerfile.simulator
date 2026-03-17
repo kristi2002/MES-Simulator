@@ -1,0 +1,15 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+
+COPY ["simulators/MES.Simulator.MachineSimulator/MES.Simulator.MachineSimulator.csproj", "simulators/MES.Simulator.MachineSimulator/"]
+
+RUN dotnet restore "simulators/MES.Simulator.MachineSimulator/MES.Simulator.MachineSimulator.csproj"
+
+COPY . .
+RUN dotnet publish "simulators/MES.Simulator.MachineSimulator/MES.Simulator.MachineSimulator.csproj" -c Release -o /app/publish --no-restore
+
+FROM mcr.microsoft.com/dotnet/runtime:10.0
+WORKDIR /app
+
+COPY --from=build /app/publish .
+ENTRYPOINT ["dotnet", "MES.Simulator.MachineSimulator.dll"]

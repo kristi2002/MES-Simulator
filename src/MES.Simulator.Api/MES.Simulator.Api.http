@@ -1,0 +1,6 @@
+@MES.Simulator.Api_HostAddress = http://localhost:5239
+
+GET {{MES.Simulator.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

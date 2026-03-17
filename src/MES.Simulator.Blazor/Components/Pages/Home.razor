@@ -1,0 +1,44 @@
+@page "/"
+@layout MainLayout
+
+<PageTitle>MES Simulator</PageTitle>
+
+<div class="container-fluid py-4">
+    <h1>MES Simulator</h1>
+    <p class="lead">A simulated Manufacturing Execution System environment demonstrating real-time telemetry from machine simulators.</p>
+
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <span class="bi bi-speedometer2 me-2" aria-hidden="true"></span>
+                        Telemetry Dashboard
+                    </h5>
+                    <p class="card-text">View real-time machine telemetry (temperature, pressure, vibration, speed, status) pushed via SignalR.</p>
+                    <a href="/dashboard" class="btn btn-primary">Open Dashboard</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <span class="bi bi-cpu me-2" aria-hidden="true"></span>
+                        Machine Simulator
+                    </h5>
+                    <p class="card-text">Run the TCP simulator to send sample telemetry to the API. Start it with: <code>dotnet run --project simulators/MES.Simulator.MachineSimulator</code></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <h4>Features</h4>
+        <ul>
+            <li>Background TCP listener on port 5555</li>
+            <li>SignalR real-time push to the Blazor dashboard</li>
+            <li>SQL Server persistence with buffering when the database is unavailable</li>
+        </ul>
+    </div>
+</div>
